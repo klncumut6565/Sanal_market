@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/client";
 import { fetchAll } from "@/lib/data/fetchAll";
 import { useCart, cartTotals, lineUnit } from "@/store/cart";
 import { hoursState } from "@/lib/hours";
+import { localDigits } from "@/lib/phone";
 import type { Product } from "@/lib/types";
 import type { VoiceSettings, VoiceAction } from "./useMarketVoice";
 import { fetchDiscounts } from "./discounts";
@@ -12,6 +13,14 @@ import { matchItem, norm, scrollPage, settle, visibleItems } from "./screenTools
 import { halusinasyonMu, kisaYankiMi, yankiMi } from "./halusinasyon";
 import { pickBudgetBasket, type BudgetSlot } from "./budgetBasket";
 import { matchWords } from "@/lib/trFold";
+
+/** "+905333605659" → "0533 360 56 59" (asistan numarayı bu biçimde söyler). Boşsa undefined. */
+function yerelTel(stored: string | null | undefined): string | undefined {
+  if (!stored?.trim()) return undefined;
+  const d = localDigits(stored);
+  return d.length === 10 ? `0${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6, 8)} ${d.slice(8, 10)}` : stored.trim();
+}
+
 
 /** Sepet onayı: öneri bekletilir, müşterinin SONRAKİ konuşmasında açık "evet" aranır. */
 export type CartProposal = {
@@ -510,6 +519,10 @@ export function createMarketToolRunner(deps: {
         min_order: s.min_order_amount,
         payment: "Kapıda nakit veya kapıda kartla (POS) ödeme",
         delivery_area: "Tekirdağ / Çorlu (köy mahalleleri, Silahtarağa ve Yenice hariç)",
+        // İletişim: yönetim paneli → Ayarlar'dan okunur. Sesli okunacak biçim "0533 360 56 59".
+        phone: yerelTel(s.phone ?? s.whatsapp_phone),
+        whatsapp: yerelTel(s.whatsapp_phone ?? s.phone),
+        address: s.address?.trim() || undefined,
       };
     }
 

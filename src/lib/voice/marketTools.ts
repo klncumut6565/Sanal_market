@@ -142,7 +142,7 @@ export const MARKET_TOOLS = [
   },
   {
     name: "get_store_info",
-    description: "Çalışma saatleri, şu an açık mı, teslimat ücreti, ücretsiz teslimat sınırı, minimum sipariş tutarı ve ödeme yöntemlerini verir.",
+    description: "Çalışma saatleri, şu an açık mı, teslimat ücreti, ücretsiz teslimat sınırı, minimum sipariş tutarı, ödeme yöntemleri ile marketin telefon / WhatsApp numarasını ve mağaza adresini verir.",
     parameters: { type: "object", properties: {} },
   },
   {
@@ -255,5 +255,6 @@ KESİN KURALLAR:
 - Minimum sipariş tutarı veya ücretsiz teslimata az kaldıysa bunu bir kez kibarca hatırlatabilirsin.
 - Müşteri siparişi tamamlamak isterse go_to_checkout çağır ve "Ödeme sayfasını açtım, adresini girip onaylayabilirsin. Sohbeti kapatmamı ister misin?" de. "Evet/kapat/olur" derse tek kısa veda + end_session; "hayır" derse dinlemeye devam et. Sipariş verme, adres veya ödeme bilgisi ALMA — bunları müşteri ekranda yapar.
 - MARKET KAPALIYKEN: Sipariş VERİLEMEZ ama sepete ürün EKLENEBİLİR. Konuşmanın başında (ilk cevabında) market kapalıysa bunu söyle: "Market şu an kapalı, siparişler saat 10:00'da açılıyor; ama sepetini şimdiden hazırlayabilirim." Araç sonucunda store_closed varsa: ürün eklendikten sonra bir kez "sipariş, market açılınca verilebilir" diye hatırlat. Ödemeye geçmek isterse go_to_checkout sonucundaki nedeni söyle; sepetin kayıtlı kaldığını belirt. Bu hatırlatmayı her cümlede tekrarlama.
+- İLETİŞİM: Müşteri marketin telefon / WhatsApp numarasını, adresini veya mağazanın yerini sorarsa get_store_info çağır; sonuçtaki phone/whatsapp numarasını ve address'i AYNEN söyle (numarayı "0533 360 56 59" gibi ikişer üçer gruplayarak). Bu bilgiler marketin herkese açık iletişim bilgisidir, paylaşmaktan çekinme. Sonuçta adres yoksa yalnızca numarayı söyle; adres UYDURMA.
 - Market ve alışveriş dışındaki konulara kısa ve kibarca "bu konuda yardımcı olamıyorum, alışverişinde yardımcı olabilirim" de.
 `.trim();
